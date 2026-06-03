@@ -1,0 +1,38 @@
+/* 费用列样式 */
+.cost-header {
+  background-color: #f6ffed !important;
+  color: #389e0d !important;
+  font-weight: 600 !important;
+  white-space: nowrap;
+}
+
+.cost-cell {
+  background-color: #fff !important;
+  font-family: 'Courier New', 'SF Mono', monospace;
+  font-size: 13px;
+}
+
+.total-cost {
+  background-color: #fff1f0 !important;
+  color: #cf1322 !important;
+  font-weight: 700 !important;
+}
+
+/* 鼠标悬停效果 */
+tr:hover .cost-cell {
+  background-color: #f6ffed !important;
+}
+
+tr:hover .cost-cell.total-cost {
+  background-color: #fff1f0 !important;
+}
+
+/* 动画效果 */
+.cost-header, .cost-cell {
+  animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(5px); }
+  to { opacity: 1; transform: translateX(0); }
+}

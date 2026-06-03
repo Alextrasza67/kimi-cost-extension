@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      width: 280px;
+      padding: 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #fff;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .header-icon {
+      width: 24px;
+      height: 24px;
+      background: #52c41a;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-weight: bold;
+      font-size: 14px;
+    }
+    .header h1 {
+      font-size: 15px;
+      color: #262626;
+    }
+    .desc {
+      font-size: 12px;
+      color: #8c8c8c;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .btn {
+      width: 100%;
+      padding: 10px 0;
+      border: none;
+      border-radius: 6px;
+      background: #1890ff;
+      color: white;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn:hover {
+      background: #40a9ff;
+    }
+    .btn:active {
+      background: #096dd9;
+    }
+    .btn:disabled {
+      background: #bfbfbf;
+      cursor: not-allowed;
+    }
+    .status {
+      margin-top: 10px;
+      padding: 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      text-align: center;
+      display: none;
+    }
+    .status.success {
+      display: block;
+      background: #f6ffed;
+      color: #389e0d;
+      border: 1px solid #b7eb8f;
+    }
+    .status.error {
+      display: block;
+      background: #fff1f0;
+      color: #cf1322;
+      border: 1px solid #ffa39e;
+    }
+    .price-table {
+      margin-top: 12px;
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+    .price-table th, .price-table td {
+      padding: 4px 6px;
+      text-align: left;
+      border-bottom: 1px solid #f0f0f0;
+    }
+    .price-table th {
+      color: #595959;
+      font-weight: 600;
+      background: #fafafa;
+    }
+    .price-table td {
+      color: #262626;
+    }
+    .divider {
+      height: 1px;
+      background: #f0f0f0;
+      margin: 12px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="header-icon">¥</div>
+    <h1>Kimi 费用计算器</h1>
+  </div>
+  
+  <p class="desc">
+    自动识别页面中的表格，添加费用计算列。<br>
+    翻页或数据变化后，点击下方按钮重新计算。
+  </p>
+  
+  <button class="btn" id="recalcBtn">🔄 重新计算表格费用</button>
+  <div class="status" id="status"></div>
+  
+  <div class="divider"></div>
+  
+  <table class="price-table">
+    <thead>
+      <tr>
+        <th>模型</th>
+        <th>缓存命中</th>
+        <th>缓存未命中</th>
+        <th>输出</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>kimi-k2.6</td>
+        <td>¥1.10</td>
+        <td>¥6.50</td>
+        <td>¥27.00</td>
+      </tr>
+      <tr>
+        <td>kimi-k2.5</td>
+        <td>¥0.70</td>
+        <td>¥4.00</td>
+        <td>¥21.00</td>
+      </tr>
+    </tbody>
+  </table>
+  <p style="font-size:10px;color:#bfbfbf;margin-top:6px;text-align:center;">价格单位：元/百万 Tokens</p>
+
+  <script src="popup.js"></script>
+</body>
+</html>
